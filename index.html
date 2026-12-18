@@ -378,15 +378,24 @@ img.ed-img:hover{opacity:.8}
 /* ===== เมนู "ข้อมูลนักศึกษา" หลังเข้าสู่ระบบ ===== */
 .btn-login{margin-left:0}
 .nav-r{margin-left:auto;display:flex;align-items:center;gap:12px}
-.nav-user{display:none;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:var(--navy)}
+.acct{position:relative;display:none}
+.nav-user{display:flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:.92rem;color:var(--navy);background:none;border:1.5px solid transparent;border-radius:999px;padding:3px 10px 3px 3px;cursor:pointer;transition:background .15s,border-color .15s}
+.nav-user:hover,.nav-user[aria-expanded=true]{background:var(--soft);border-color:var(--royal)}
+.nav-user .caret{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.nav-user[aria-expanded=true] .caret{transform:rotate(180deg)}
+.user-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(15,37,87,.2);padding:6px;z-index:60}
+.user-menu[hidden]{display:none}
+.um-who{padding:8px 12px 6px;font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:4px;word-break:break-word}
+.um-who b{display:block;color:var(--navy);font-size:.92rem}
+.user-menu button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.user-menu button:hover{background:#fdecec;color:#c0392b}
 .nav-user .av{width:32px;height:32px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 .nav-user .nm{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #navStudent,#navAdmin{display:none}
 body.is-student #navStudent,body.is-staff #navAdmin{display:inline-flex}
 body.is-staff #openStaff,body.is-student #openStaff{display:none}
-body.is-student .nav-user,body.is-staff .nav-user{display:flex}
-body.is-student .btn-login,body.is-staff .btn-login{background:#fff;color:var(--royal-d);border:1.5px solid var(--royal);padding:7px 20px}
-body.is-student .btn-login:hover,body.is-staff .btn-login:hover{background:var(--soft)}
+body.is-student .acct,body.is-staff .acct{display:block}
+body.is-student .btn-login,body.is-staff .btn-login{display:none}
 .pulse{animation:pls 1.4s ease-out 3}
 @keyframes pls{0%{box-shadow:0 0 0 0 rgba(58,99,255,.6)}100%{box-shadow:0 0 0 12px rgba(58,99,255,0)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:calc(100% - 32px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:300;text-align:center}
@@ -394,21 +403,46 @@ body.is-student .btn-login:hover,body.is-staff .btn-login:hover{background:var(-
 #pubHome[hidden]{display:none}
 main > .sv,main > .stf{margin-top:20px}
 @media(max-width:820px){.nav-user .nm{display:none}}
-@media(max-width:420px){.btn-login{padding:8px 14px}body.is-student .btn-login,body.is-staff .btn-login{padding:6px 12px}}
+@media(max-width:420px){.btn-login{padding:8px 14px}}
 
 /* ===== ติดต่อสอบถาม ===== */
 #navContact{display:none}
 body.is-student #navContact{display:inline-flex}
 .nbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font-size:.72rem;font-weight:700;line-height:1;margin-left:6px}
 .nbadge[hidden]{display:none}
+/* ===== กระดิ่งแจ้งเตือน (แอดมิน) ===== */
+.bellw{position:relative;display:none}
+body.is-staff .bellw{display:block}
+.bell{position:relative;width:40px;height:40px;border-radius:50%;border:1.5px solid transparent;background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.bell:hover,.bell[aria-expanded=true]{background:var(--soft);border-color:var(--royal)}
+.bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 8%}
+.bell.ring svg{animation:bring 1s ease-in-out 2}
+@keyframes bring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+.bbadge{position:absolute;top:1px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font-size:.7rem;font-weight:700;line-height:18px;text-align:center;border:2px solid #fff;box-sizing:content-box}
+.bbadge[hidden]{display:none}
+.bell-menu{position:absolute;right:-8px;top:calc(100% + 8px);width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(15,37,87,.2);z-index:60;overflow:hidden}
+.bell-menu[hidden]{display:none}
+.bm-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--navy)}
+.bm-h span{font-size:.82rem;color:var(--muted)}
+.bm-list{max-height:320px;overflow:auto}
+.bm-item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:10px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.bm-item:hover{background:var(--soft)}
+.bm-item b{display:block;font-size:.9rem;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-item span{display:block;font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:.9rem}
+.bm-all{width:100%;border:0;background:#f7f9fe;padding:10px;font:inherit;font-weight:700;color:var(--royal-d);cursor:pointer}
+.bm-all:hover{background:var(--soft)}
+@media(max-width:820px){.bellw{position:static}.bell-menu{position:fixed;left:12px;right:12px;top:64px;width:auto}}
+
 .ctv{width:min(900px,calc(100% - 32px));margin:20px auto 40px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(15,37,87,.08);padding:26px 30px 32px;font-family:'Prompt','Sarabun',system-ui,sans-serif;color:var(--ink)}
 .ctv[hidden]{display:none}
 .ctv h2{color:var(--navy);font-size:1.5rem;margin-bottom:4px}
 .q-sub{color:var(--muted);margin-bottom:14px}
 .ctv label{display:block;font-weight:600;color:var(--navy);margin:12px 0 4px;font-size:.92rem}
-.ctv input[type=text],.ctv textarea,.q-ans{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#f8fafd;color:var(--ink)}
+.ctv input[type=text],.ctv select,.ctv textarea,.q-ans{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#f8fafd;color:var(--ink)}
 .ctv textarea{min-height:120px;resize:vertical}
-.ctv input:focus,.ctv textarea:focus,.q-ans:focus{outline:2px solid var(--royal);outline-offset:1px;background:#fff}
+.ctv select{cursor:pointer;appearance:auto}
+.ctv input:focus,.ctv select:focus,.ctv textarea:focus,.q-ans:focus{outline:2px solid var(--royal);outline-offset:1px;background:#fff}
 .q-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
 .q-btn{background:var(--royal);color:#fff;border:0;border-radius:8px;padding:10px 24px;font:inherit;font-weight:700;cursor:pointer}
 .q-btn:hover{background:var(--royal-d)}
@@ -438,6 +472,37 @@ body.is-student #navContact{display:inline-flex}
 .q-act2 .q-time{color:var(--muted);font-size:.82rem;margin-right:auto}
 .q-err{color:#c0392b;font-weight:600;font-size:.88rem}
 @media(max-width:760px){.ctv{padding:20px 16px 26px;width:calc(100% - 16px)}#stMsgs{padding:0 14px 22px}}
+
+/* ===== กล่องข้อความแอดมิน ===== */
+.ib-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:14px}
+.ib-seg{display:flex;background:#eef2f9;border-radius:10px;padding:3px}
+.ib-seg button{border:0;background:none;border-radius:8px;padding:6px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.ib-seg button[aria-pressed=true]{background:#fff;color:var(--royal);box-shadow:0 1px 4px rgba(15,37,87,.14)}
+.ib-seg i{font-style:normal;font-size:.8rem;margin-left:2px}
+.ib-find{flex:0 1 300px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
+.ib{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:440px}
+.ib-list{border-right:1px solid var(--line);max-height:600px;overflow:auto}
+.ib-row{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);border-left:4px solid #e9a100;padding:11px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.ib-row.done{border-left-color:transparent}
+.ib-row:hover{background:#f6f8fd}
+.ib-row.on{background:#eaf0ff}
+.ib-row>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-row .ib-top{display:flex;justify-content:space-between;gap:8px;color:var(--navy)}
+.ib-row time,.ib-msg time{color:var(--muted);font-size:.75rem;font-weight:400}
+.ib-sub{font-size:.85rem;font-weight:600}
+.ib-txt{font-size:.85rem;color:var(--muted)}
+.ib-view{padding:18px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ib-head{display:flex;align-items:center;gap:10px}
+.ib-head>div{margin-right:auto;min-width:0}
+.ib-head h3{margin:0;color:var(--navy);font-size:1.1rem}
+.ib-head p{color:var(--muted);font-size:.82rem}
+.ib-about{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.ib-msg{align-self:flex-start;max-width:85%;background:#f1f4fa;border-radius:4px 14px 14px 14px;padding:10px 16px}
+.ib-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;font-size:.82rem;color:var(--muted)}
+.ib-quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font:inherit;color:var(--royal);cursor:pointer}
+.ib-view .q-act2{margin-top:0}
+.ib-none{color:var(--muted);text-align:center;padding:40px 16px;margin:auto}
+@media(max-width:760px){.ib{grid-template-columns:minmax(0,1fr)}.ib-list{max-height:250px;border-right:0;border-bottom:2px solid var(--line)}.ib-view{padding:14px}.ib-find{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -447,13 +512,12 @@ body.is-student #navContact{display:inline-flex}
       <button class="burger" id="navBtn" type="button" aria-label="เมนู" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <nav class="menu" id="menu" aria-label="เมนูหลัก">
         <a class="on" href="#top" data-m="top">หน้าหลัก</a>
-        <a href="#news" data-m="news">กิจกรรมประชาสัมพันธ์</a>
         <a href="#" id="openStaff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>สำหรับครู/เจ้าหน้าที่</a>
         <a href="#student" id="navStudent" data-m="student"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg>ข้อมูลนักศึกษา</a>
         <a href="#contact" id="navContact" data-m="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>ติดต่อสอบถาม<span class="nbadge" id="navContactBadge" hidden></span></a>
         <a href="#admin" id="navAdmin" data-m="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg>หน้าแอดมิน</a>
       </nav>
-      <div class="nav-r"><span class="nav-user" id="navUser"><span class="av" id="navAv">น</span><span class="nm" id="navNm"></span></span><a class="btn-login" href="#login" id="openLogin" role="button">เข้าสู่ระบบ</a></div>
+      <div class="nav-r"><div class="bellw" id="bellW"><button type="button" class="bell" id="bellBtn" aria-label="แจ้งเตือนข้อความจากนักศึกษา" aria-haspopup="true" aria-expanded="false" aria-controls="bellMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8.5 3 8.5H3S6 15 6 8z"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg><span class="bbadge" id="bellBadge" hidden></span></button><div class="bell-menu" id="bellMenu" hidden><div class="bm-h"><b>แจ้งเตือน</b><span id="bmCount"></span></div><div class="bm-list" id="bmList"></div><button type="button" class="bm-all" id="bmAll">ดูข้อความทั้งหมด</button></div></div><div class="acct" id="acct"><button type="button" class="nav-user" id="navUser" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu"><span class="av" id="navAv">น</span><span class="nm" id="navNm"></span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="user-menu" id="userMenu" role="menu" hidden><div class="um-who" id="umWho"></div><button type="button" role="menuitem" id="navLogout">ออกจากระบบ</button></div></div><a class="btn-login" href="#login" id="openLogin" role="button">เข้าสู่ระบบ</a></div>
     </div>
   </header>
 
@@ -548,7 +612,7 @@ body.is-student #navContact{display:inline-flex}
   <p class="q-sub">ส่งคำถามหรือแจ้งปัญหาถึงผู้ดูแล (แอดมิน) เมื่อแอดมินตอบกลับ คำตอบจะแสดงที่หน้านี้</p>
   <form id="qForm" autocomplete="off">
     <label for="qSubject">หัวข้อ</label>
-    <input type="text" id="qSubject" maxlength="100" required placeholder="เช่น สอบถามเรื่องการเข้าร่วมกิจกรรม">
+    <select id="qSubject" required><option value="" disabled selected>— ติดต่อสอบถามเรื่อง —</option></select>
     <label for="qText">ข้อความ</label>
     <textarea id="qText" maxlength="1500" required placeholder="พิมพ์คำถามหรือรายละเอียดที่ต้องการสอบถาม"></textarea>
     <div class="q-row"><button class="q-btn" type="submit">ส่งข้อความ</button><span class="q-note" id="qNote" role="status"></span></div>
@@ -562,7 +626,7 @@ body.is-student #navContact{display:inline-flex}
     <h2>ระบบสำหรับครู/เจ้าหน้าที่</h2>
     <nav class="st-tabs" aria-label="เมนูครู/เจ้าหน้าที่">
       <button type="button" class="on" data-st="home">แก้ไขหน้าหลัก</button>
-      <button type="button" data-st="msgs">ข้อความจากนักศึกษา<span class="nbadge" id="stMsgBadge" hidden></span></button>
+      <button type="button" data-st="msgs">ข้อความจากนักศึกษา</button>
     </nav>
   </header>
   <div id="stHome"></div>
@@ -903,15 +967,13 @@ body.is-student #navContact{display:inline-flex}
     h+='</div>';
     panel.innerHTML=h;
     stopPrev=mount($('slPrev'),c.items,c.interval);
-    var intro=document.createElement('div');intro.className='ed-info';
-    intro.innerHTML='นี่คือหน้าตาของ<b>หน้าแรกจริง</b> ทุกส่วนแก้ไขได้ตรงนี้เลย: <b>ข้อความ</b> คลิกแล้วพิมพ์แก้ (คลิกที่อื่นเพื่อบันทึก) · <b>โลโก้/รูป</b> คลิกที่รูปเพื่อเลือกไฟล์ใหม่ · <b>วันที่กิจกรรม</b> คลิกที่ป้ายวันที่ · <b>สี</b> ใช้ช่องธีมสี ผลเปลี่ยนที่หน้าเว็บจริงทันที ส่วนที่เพิ่งแก้จะมีกรอบสีฟ้าเรืองขึ้นชั่วครู่';
     var fixed=document.createElement('div');fixed.className='ed-sec ed-fixed';
     fixed.innerHTML='<div class="ed-h"><b>ส่วนหัว</b><span class="ed-tag fx">คลิกข้อความหรือโลโก้เพื่อแก้ไข</span></div>';
     var bc=document.querySelector('main .brand');
     if(bc){var cl=bc.cloneNode(true);cl.classList.remove('wrap');fixed.appendChild(cl);}
     var th=document.createElement('div');th.className='ed-sec ed-theme';
     th.innerHTML='<div class="ed-h"><b>ธีมสี</b><span class="ed-tag fx">ใช้กับทั้งเว็บไซต์</span></div><div class="th-row"><label>สีหลัก <input type="color" id="thMain" value="'+IDTSite.get('cMain')+'"></label><label>สีเข้ม (แถบท้ายหน้า/เมนูข้าง) <input type="color" id="thDark" value="'+IDTSite.get('cDark')+'"></label><button type="button" class="xb" id="thReset">คืนค่าข้อความ/โลโก้/สีทั้งหมดเป็นค่าเริ่มต้น</button></div>';
-    panel.insertBefore(fixed,panel.firstChild);panel.insertBefore(th,panel.firstChild);panel.insertBefore(intro,panel.firstChild);
+    panel.insertBefore(fixed,panel.firstChild);panel.insertBefore(th,panel.firstChild);
     if(window.IDTEditor)IDTEditor.arm(panel);
     if(flashB){flashB=false;var fe=$('slPrev');if(fe&&fe.parentNode)fe.parentNode.classList.add('flash');}
     if(!panel._bound){
@@ -1012,6 +1074,12 @@ body.is-student #navContact{display:inline-flex}
     else window.scrollTo({top:0,behavior:'smooth'});
   }
   navLinks.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.dataset.m);});});
+  var um=$('userMenu'),nu=$('navUser');
+  function umClose(){um.hidden=true;nu.setAttribute('aria-expanded','false');}
+  nu.addEventListener('click',function(e){e.stopPropagation();var open=um.hidden;um.hidden=!open;nu.setAttribute('aria-expanded',open?'true':'false');});
+  document.addEventListener('click',function(e){if(!um.hidden&&!e.target.closest('#acct'))umClose();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!um.hidden){umClose();nu.focus();}});
+  $('navLogout').addEventListener('click',function(){umClose();window.IDTNav.logout();});
   var toastT=null;
   function toast(t){var e=$('navToast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on');},3600);}
   function hook(k){var H=window.IDT_HOOKS||{};if(H[k])H[k]();}
@@ -1019,7 +1087,8 @@ body.is-student #navContact{display:inline-flex}
     document.body.classList.remove('is-student','is-staff');
     document.body.classList.add(kind);
     $('navNm').textContent=name;$('navAv').textContent=ini;
-    $('openLogin').textContent='ออกจากระบบ';
+    $('umWho').innerHTML='<b></b>'+(kind==='is-staff'?'ผู้ดูแลระบบ':'นักศึกษา');$('umWho').firstChild.textContent=name;
+    umClose();
     go('top');
     var it=$(id);it.classList.remove('pulse');void it.offsetWidth;it.classList.add('pulse');
     toast(msg);
@@ -1032,13 +1101,13 @@ body.is-student #navContact{display:inline-flex}
       who(name,name.replace(/^(นาย|นางสาว|นาง)\s*/,'').charAt(0)||name.charAt(0),'is-student','navStudent','เข้าสู่ระบบสำเร็จ — กดเมนู “ข้อมูลนักศึกษา” ด้านบนเพื่อดูข้อมูลของคุณ');
     },
     staffLogin:function(){
-      hook('studentOut');window.IDT_STAFF=true;if(window.IDTMsgs)window.IDTMsgs.adminBadge();
+      hook('studentOut');window.IDT_STAFF=true;if(window.IDTMsgs){window.IDTMsgs.adminBadge();}
       who('ครู/เจ้าหน้าที่','ค','is-staff','navAdmin','เข้าสู่ระบบสำเร็จ — กดเมนู “หน้าแอดมิน” ด้านบนเพื่อแก้ไขเว็บไซต์');
     },
     logout:function(){
       hook('studentOut');hook('staffOut');window.IDT_STAFF=false;
       document.body.classList.remove('is-student','is-staff');
-      $('openLogin').textContent='เข้าสู่ระบบ';
+      umClose();
       go('top');toast('ออกจากระบบแล้ว');
     }
   };
@@ -1159,7 +1228,7 @@ body.is-student #navContact{display:inline-flex}
       });
     }
   }
-  window.IDTNews={render:render};
+  window.IDTNews={render:render,list:cur};
 })();
 
 /* ===== ตั้งค่าเว็บไซต์ (ข้อความ/โลโก้/สี) ===== */
@@ -1339,6 +1408,7 @@ body.is-student #navContact{display:inline-flex}
     pHome.hidden=t!=='home';pNews.hidden=t!=='home';pMsgs.hidden=t!=='msgs';
     if(t==='home'){window.IDTHome.render(pHome);window.IDTNews.render(pNews);}else if(t==='msgs'){window.IDTMsgs.renderAdmin(pMsgs);}
   }
+  window.IDTStaffTab=stTab;
 
 })();
 </script>
@@ -1347,7 +1417,7 @@ body.is-student #navContact{display:inline-flex}
 /* ===== ติดต่อสอบถาม: นักศึกษาส่งข้อความ → แอดมินตอบกลับ (เก็บใน localStorage ของเบราว์เซอร์นี้) ===== */
 (function(){
   var KEY='idt_msgs',$=function(i){return document.getElementById(i);};
-  var filter='all',flash=null;
+  var filter='wait',flash=null;
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[];}catch(e){return [];}}
   function save(l){try{localStorage.setItem(KEY,JSON.stringify(l));return true;}catch(e){return false;}}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -1358,7 +1428,18 @@ body.is-student #navContact{display:inline-flex}
   /* ---------- ฝั่งนักศึกษา ---------- */
   function unseen(){var u=me();if(!u)return 0;return load().filter(function(m){return m.sid===u.sid&&m.reply&&!m.seen;}).length;}
   function badge(){var b=$('navContactBadge');if(!b)return;var n=unseen();b.hidden=!n;b.textContent=n;}
+  function fillActs(){
+    var sel=$('qSubject');if(!sel)return;
+    var keep=sel.value,items=(window.IDTNews&&window.IDTNews.list)?window.IDTNews.list():[];
+    var seen={},opts='<option value="" disabled>— ติดต่อสอบถามเรื่อง —</option>',OTHER='อื่น ๆ (ไม่เกี่ยวกับกิจกรรมข้างต้น)';
+    items.forEach(function(n){var t=String(n.title||'').replace(/\s+/g,' ').trim();if(!t||seen[t])return;seen[t]=1;opts+='<option value="'+esc(t)+'">'+esc(t.length>90?t.slice(0,88)+'…':t)+'</option>';});
+    opts+='<option value="'+OTHER+'">'+OTHER+'</option>';
+    sel.innerHTML=opts;
+    sel.value=(seen[keep]||keep===OTHER)?keep:'';
+    if(!sel.value)sel.selectedIndex=0;
+  }
   function renderStudent(){
+    fillActs();
     var u=me(),box=$('qList');if(!box)return;
     if(!u){box.innerHTML='<div class="q-empty">กรุณาเข้าสู่ระบบ</div>';return;}
     var mine=load().filter(function(m){return m.sid===u.sid;}).sort(function(a,b){return String(b.at).localeCompare(String(a.at));});
@@ -1382,58 +1463,117 @@ body.is-student #navContact{display:inline-flex}
     var u=me();qn.className='q-note';
     if(!u){qn.className='q-note err';qn.textContent='กรุณาเข้าสู่ระบบก่อนส่งข้อความ';return;}
     var sub=$('qSubject').value.trim(),txt=$('qText').value.trim();
-    if(!sub||!txt){qn.className='q-note err';qn.textContent='กรุณากรอกหัวข้อและข้อความ';return;}
+    if(!sub||!txt){qn.className='q-note err';qn.textContent='กรุณาเลือกหัวข้อและพิมพ์ข้อความ';return;}
     var all=load();
     if(all.filter(function(m){return m.sid===u.sid;}).length>=50){qn.className='q-note err';qn.textContent='ส่งข้อความได้สูงสุด 50 รายการ กรุณาลบข้อความเก่าก่อน';return;}
     all.push({id:uid(),sid:u.sid,name:u.name,fac:u.faculty||'',subject:sub,text:txt,at:new Date().toISOString(),reply:'',repliedAt:'',seen:false});
     if(!save(all)){qn.className='q-note err';qn.textContent='บันทึกไม่ได้ (พื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม)';return;}
-    qf.reset();qn.textContent='ส่งข้อความเรียบร้อยแล้ว แอดมินจะตอบกลับที่หน้านี้';renderStudent();
+    qf.reset();$('qSubject').selectedIndex=0;qn.textContent='ส่งข้อความเรียบร้อยแล้ว แอดมินจะตอบกลับที่หน้านี้';renderStudent();
   });
+  if(qf)qf.addEventListener('input',function(){qn.textContent='';qn.className='q-note';});
+  if(qf)qf.addEventListener('change',function(){qn.textContent='';qn.className='q-note';});
   var ql=$('qList');
   if(ql)ql.addEventListener('click',function(e){
     var b=e.target.closest('[data-del]');if(!b)return;
     if(!confirm('ลบข้อความนี้?'))return;
     save(load().filter(function(m){return m.id!==b.dataset.del;}));renderStudent();
   });
-  document.addEventListener('sams:student',function(){if(qn){qn.textContent='';qn.className='q-note';}if(qf)qf.reset();if(ql)ql.innerHTML='';badge();});
+  document.addEventListener('sams:student',function(){if(qn){qn.textContent='';qn.className='q-note';}if(qf){qf.reset();$('qSubject').selectedIndex=0;}if(ql)ql.innerHTML='';badge();});
 
   /* ---------- ฝั่งแอดมิน ---------- */
-  function adminBadge(){var b=$('stMsgBadge');if(!b)return;var n=load().filter(function(m){return !m.reply;}).length;b.hidden=!n;b.textContent=n;}
+  var lastN=-1;
+  function pending(){return load().filter(function(m){return !m.reply;}).sort(function(a,b){return String(b.at).localeCompare(String(a.at));});}
+  function adminBadge(){
+    var bb=$('bellBadge');if(!bb)return;
+    var l=pending(),n=l.length;
+    bb.hidden=!n;bb.textContent=n>99?'99+':n;
+    $('bellBtn').setAttribute('aria-label','แจ้งเตือนข้อความจากนักศึกษา'+(n?' ('+n+' รอตอบ)':''));
+    if(lastN>=0&&n>lastN){var bt=$('bellBtn');bt.classList.remove('ring');void bt.offsetWidth;bt.classList.add('ring');}
+    lastN=n;
+    $('bmCount').textContent=n?'รอตอบ '+n+' ข้อความ':'';
+    $('bmList').innerHTML=n?l.slice(0,6).map(function(m){
+      return '<button type="button" class="bm-item" data-id="'+esc(m.id)+'"><b>'+esc(m.name)+' · '+esc(m.subject)+'</b><span>'+esc(m.text)+'</span><span>'+esc(fmt(m.at))+'</span></button>';
+    }).join(''):'<div class="bm-empty">ไม่มีข้อความใหม่</div>';
+  }
+  (function(){
+    var bw=$('bellW'),bt=$('bellBtn'),bm=$('bellMenu');if(!bt)return;
+    function close(){bm.hidden=true;bt.setAttribute('aria-expanded','false');}
+    bt.addEventListener('click',function(e){e.stopPropagation();adminBadge();var o=bm.hidden;bm.hidden=!o;bt.setAttribute('aria-expanded',o?'true':'false');bt.classList.remove('ring');});
+    document.addEventListener('click',function(e){if(!bm.hidden&&!e.target.closest('#bellW'))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bm.hidden){close();bt.focus();}});
+    function open(id){close();filter='wait';flash=id||null;window.IDTNav.go('admin');window.IDTStaffTab('msgs');}
+    $('bmAll').addEventListener('click',function(){open(null);});
+    $('bmList').addEventListener('click',function(e){var b=e.target.closest('.bm-item');if(b)open(b.dataset.id);});
+    window.addEventListener('storage',function(e){if(e.key===KEY&&window.IDT_STAFF){adminBadge();if(!$('stMsgs').hidden&&!$('staffView').hidden)renderAdmin($('stMsgs'));}});
+    setInterval(function(){if(window.IDT_STAFF)adminBadge();},4000);
+  })();
+  var sel=null,find='',drafts={},note='';
+  var QUICK=[['รับเรื่องแล้ว','ได้รับข้อความแล้ว จะตรวจสอบและแจ้งให้ทราบอีกครั้ง'],['ขอข้อมูลเพิ่ม','รบกวนแจ้งรายละเอียดเพิ่มเติมด้วย เพื่อให้ตรวจสอบได้ถูกต้อง'],['ติดต่อที่คณะ','กรุณาติดต่อเจ้าหน้าที่ที่คณะในวันและเวลาราชการ']];
+  function shown(){
+    var q=find.trim().toLowerCase();
+    return load().filter(function(m){
+      if(filter!=='all'&&(filter==='wait')===!!m.reply)return false;
+      return !q||[m.name,m.sid,m.subject,m.text].join(' ').toLowerCase().indexOf(q)>-1;
+    }).sort(function(a,b){var x=a.reply?1:0,y=b.reply?1:0;return x!==y?x-y:String(b.at).localeCompare(String(a.at));});
+  }
+  function paint(panel){
+    var list=shown(),cur=list.filter(function(m){return m.id===sel;})[0]||list[0]||null;
+    sel=cur?cur.id:null;
+    panel.querySelector('.ib-list').innerHTML=list.length?list.map(function(m){
+      return '<button type="button" class="ib-row'+(m.id===sel?' on':'')+(m.reply?' done':'')+'" data-id="'+esc(m.id)+'"'+(m.id===sel?' aria-current="true"':'')+'>'+
+        '<span class="ib-top"><b>'+esc(m.name)+'</b><time>'+esc(fmt(m.at))+'</time></span>'+
+        '<span class="ib-sub">'+esc(m.subject)+'</span><span class="ib-txt">'+esc(m.text)+'</span></button>';
+    }).join(''):'<div class="ib-none">'+(find?'ไม่พบข้อความที่ค้นหา':filter==='wait'?'ตอบครบทุกข้อความแล้ว':'ไม่มีข้อความ')+'</div>';
+    var d=panel.querySelector('.ib-view');
+    if(!cur){d.innerHTML='<div class="ib-none">ไม่มีข้อความที่เลือก</div>';return;}
+    var val=drafts[cur.id]!=null?drafts[cur.id]:cur.reply;
+    d.innerHTML='<div class="ib-head"><div><h3>'+esc(cur.name)+'</h3><p>'+esc(cur.sid)+(cur.fac?' · คณะ'+esc(String(cur.fac).replace(/^คณะ/,'')):'')+'</p></div>'+
+      '<span class="q-tag'+(cur.reply?' done':'')+'">'+(cur.reply?'ตอบแล้ว':'รอตอบ')+'</span>'+
+      '<button type="button" class="q-del" data-a="del">ลบ</button></div>'+
+      '<p class="ib-about">'+esc(cur.subject)+'</p>'+
+      '<div class="ib-msg"><p class="q-text">'+esc(cur.text)+'</p><time>'+esc(fmt(cur.at))+'</time></div>'+
+      '<div class="ib-quick"><span>ตอบด่วน</span>'+QUICK.map(function(q,i){return '<button type="button" data-q="'+i+'">'+q[0]+'</button>';}).join('')+'</div>'+
+      '<textarea class="q-ans" maxlength="1500" aria-label="คำตอบถึงนักศึกษา" placeholder="พิมพ์คำตอบถึงนักศึกษา">'+esc(val)+'</textarea>'+
+      '<div class="q-act2"><span class="q-time">'+(cur.reply?'ตอบเมื่อ '+esc(fmt(cur.repliedAt))+' · ':'')+'กด Ctrl + Enter เพื่อส่ง</span>'+
+      '<span class="q-err" role="alert"></span><span class="q-note" role="status">'+esc(note)+'</span>'+
+      '<button type="button" class="xb p" data-a="send">'+(cur.reply?'บันทึกการแก้ไข':'ส่งคำตอบ')+'</button></div>';
+  }
   function renderAdmin(panel){
     panel=panel||$('stMsgs');if(!panel)return;
-    var all=load().sort(function(a,b){var x=a.reply?1:0,y=b.reply?1:0;if(x!==y)return x-y;return String(b.at).localeCompare(String(a.at));});
-    var wait=all.filter(function(m){return !m.reply;}).length;
-    var list=all.filter(function(m){return filter==='all'||(filter==='wait'?!m.reply:!!m.reply);});
-    var h='<div class="sv-chips" role="group" aria-label="กรองข้อความ">'+
-      [['all','ทั้งหมด ('+all.length+')'],['wait','รอตอบ ('+wait+')'],['done','ตอบแล้ว ('+(all.length-wait)+')']].map(function(c){return '<button type="button" data-f="'+c[0]+'"'+(filter===c[0]?' class="on"':'')+'>'+c[1]+'</button>';}).join('')+'</div>';
-    if(!list.length)h+='<div class="q-empty">'+(all.length?'ไม่มีข้อความในหมวดนี้':'ยังไม่มีข้อความจากนักศึกษา')+'</div>';
-    else h+=list.map(function(m){
-      return '<div class="q-item" data-id="'+esc(m.id)+'"><div class="q-head"><b>'+esc(m.subject)+'</b><span class="q-tag'+(m.reply?' done':'')+'">'+(m.reply?'ตอบแล้ว':'รอตอบ')+'</span></div>'+
-        '<div class="q-meta">จาก <b>'+esc(m.name)+'</b> · รหัส '+esc(m.sid)+(m.fac?' · คณะ'+esc(String(m.fac).replace(/^คณะ/,'')):'')+' · ส่งเมื่อ '+esc(fmt(m.at))+'</div>'+
-        '<p class="q-text">'+esc(m.text)+'</p>'+
-        '<label class="q-lab" for="ans_'+esc(m.id)+'">คำตอบถึงนักศึกษา</label>'+
-        '<textarea class="q-ans" id="ans_'+esc(m.id)+'" maxlength="1500" placeholder="พิมพ์คำตอบที่นี่">'+esc(m.reply)+'</textarea>'+
-        '<div class="q-act2"><span class="q-time">'+(m.reply?'ตอบเมื่อ '+esc(fmt(m.repliedAt)):'ยังไม่ได้ตอบ')+'</span><span class="q-err" role="alert"></span>'+
-        '<button type="button" class="xb p" data-a="send" data-id="'+esc(m.id)+'">'+(m.reply?'บันทึกคำตอบใหม่':'ส่งคำตอบ')+'</button>'+
-        '<button type="button" class="xb" data-a="del" data-id="'+esc(m.id)+'">ลบ</button></div></div>';
-    }).join('');
-    panel.innerHTML=h;adminBadge();
-    if(flash){var el=panel.querySelector('.q-item[data-id="'+flash+'"]');if(el)el.classList.add('flash');flash=null;}
-    if(!panel._bound){
-      panel._bound=true;
-      panel.addEventListener('click',function(e){
-        var c=e.target.closest('.sv-chips button');
-        if(c){filter=c.dataset.f;renderAdmin(panel);return;}
-        var b=e.target.closest('button[data-a]');if(!b)return;
-        var id=b.dataset.id,l=load(),m=l.filter(function(x){return x.id===id;})[0];if(!m)return;
-        if(b.dataset.a==='del'){if(!confirm('ลบข้อความนี้?'))return;save(l.filter(function(x){return x.id!==id;}));renderAdmin(panel);return;}
-        var ta=panel.querySelector('#ans_'+id),v=(ta&&ta.value||'').trim(),er=b.parentNode.querySelector('.q-err');
-        if(!v){er.textContent='กรุณาพิมพ์คำตอบก่อนส่ง';return;}
-        m.reply=v;m.repliedAt=new Date().toISOString();m.seen=false;
-        if(!save(l)){er.textContent='บันทึกไม่ได้ (พื้นที่เก็บข้อมูลเต็ม)';return;}
-        flash=id;renderAdmin(panel);
-      });
+    if(flash){sel=flash;flash=null;find='';}
+    var all=load(),wait=all.filter(function(m){return !m.reply;}).length;
+    var old=document.activeElement,typing=old&&panel.contains(old)&&old.matches('.q-ans,.ib-find'),cls=typing?(old.matches('.q-ans')?'.q-ans':'.ib-find'):'',at=typing?old.selectionStart:0;
+    panel.innerHTML='<div class="ib-tools"><div class="ib-seg" role="group" aria-label="กรองข้อความ">'+
+      [['wait','รอตอบ',wait],['done','ตอบแล้ว',all.length-wait],['all','ทั้งหมด',all.length]].map(function(c){return '<button type="button" data-f="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+' <i>'+c[2]+'</i></button>';}).join('')+
+      '</div><input type="search" class="ib-find" aria-label="ค้นหาข้อความ" placeholder="ค้นหาชื่อ รหัส หรือเรื่อง" value="'+esc(find)+'"></div>'+
+      '<div class="ib"><div class="ib-list"></div><section class="ib-view"></section></div>';
+    paint(panel);adminBadge();
+    if(typing){var n=panel.querySelector(cls);if(n){n.focus();try{n.setSelectionRange(at,at);}catch(e){}}}
+    if(panel._bound)return;
+    panel._bound=true;
+    function send(){
+      var l=load(),m=l.filter(function(x){return x.id===sel;})[0];if(!m)return;
+      var v=panel.querySelector('.q-ans').value.trim(),er=panel.querySelector('.q-err');
+      if(!v){er.textContent='กรุณาพิมพ์คำตอบก่อนส่ง';return;}
+      m.reply=v;m.repliedAt=new Date().toISOString();m.seen=false;
+      if(!save(l)){er.textContent='บันทึกไม่ได้ (พื้นที่เก็บข้อมูลเต็ม)';return;}
+      delete drafts[m.id];note='ส่งคำตอบถึง '+m.name+' แล้ว';
+      if(filter==='wait')sel=null;
+      renderAdmin(panel);note='';
     }
+    panel.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.f){filter=b.dataset.f;sel=null;renderAdmin(panel);return;}
+      if(b.classList.contains('ib-row')){sel=b.dataset.id;paint(panel);return;}
+      if(b.dataset.q!=null){var t=panel.querySelector('.q-ans');t.value=((t.value.trim()?t.value.trim()+'\n':'')+QUICK[b.dataset.q][1]).slice(0,1500);drafts[sel]=t.value;t.focus();return;}
+      if(b.dataset.a==='send'){send();return;}
+      if(b.dataset.a==='del'){if(!confirm('ลบข้อความนี้?'))return;save(load().filter(function(x){return x.id!==sel;}));delete drafts[sel];sel=null;renderAdmin(panel);}
+    });
+    panel.addEventListener('input',function(e){
+      if(e.target.matches('.q-ans'))drafts[sel]=e.target.value;
+      else if(e.target.matches('.ib-find')){find=e.target.value;paint(panel);}
+    });
+    panel.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.matches('.q-ans')){e.preventDefault();send();}});
   }
   window.IDTMsgs={renderStudent:renderStudent,renderAdmin:renderAdmin,badge:badge,adminBadge:adminBadge};
 })();
