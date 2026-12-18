@@ -1428,11 +1428,11 @@ body.is-staff .bellw{display:block}
   /* ---------- ฝั่งนักศึกษา ---------- */
   function unseen(){var u=me();if(!u)return 0;return load().filter(function(m){return m.sid===u.sid&&m.reply&&!m.seen;}).length;}
   function badge(){var b=$('navContactBadge');if(!b)return;var n=unseen();b.hidden=!n;b.textContent=n;}
+  var TOPICS=['ชั่วโมงกิจกรรม','กองทุนเงินให้กู้ยืมเพื่อการศึกษา (กยศ.)','สวัสดิการ ประกันอุบัติเหตุ และการผ่อนผันทหาร'];
   function fillActs(){
     var sel=$('qSubject');if(!sel)return;
-    var keep=sel.value,items=(window.IDTNews&&window.IDTNews.list)?window.IDTNews.list():[];
-    var seen={},opts='<option value="" disabled>— ติดต่อสอบถามเรื่อง —</option>',OTHER='อื่น ๆ (ไม่เกี่ยวกับกิจกรรมข้างต้น)';
-    items.forEach(function(n){var t=String(n.title||'').replace(/\s+/g,' ').trim();if(!t||seen[t])return;seen[t]=1;opts+='<option value="'+esc(t)+'">'+esc(t.length>90?t.slice(0,88)+'…':t)+'</option>';});
+    var keep=sel.value,seen={},opts='<option value="" disabled>— ติดต่อสอบถามเรื่อง —</option>',OTHER='อื่น ๆ (ไม่เกี่ยวกับหัวข้อข้างต้น)';
+    TOPICS.forEach(function(t){seen[t]=1;opts+='<option value="'+esc(t)+'">'+esc(t)+'</option>';});
     opts+='<option value="'+OTHER+'">'+OTHER+'</option>';
     sel.innerHTML=opts;
     sel.value=(seen[keep]||keep===OTHER)?keep:'';
